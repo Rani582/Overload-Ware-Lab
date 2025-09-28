@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owl AI - Front-End Developer Role</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(270deg, #c79bf5, #2575fc, #00c6ff, #ff758c);
+  background-size: 800% 800%;
+  animation: gradientMove 20s ease infinite;
+  color: #fff;
+  overflow: hidden; /* Prevent scrolling */
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Navbar - horizontal */
+nav {
+  position: fixed;
+  top: 15px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+}
+nav button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+nav button:hover { 
+  background: rgba(255,255,255,0.6);
+  color: #000;
+}
+
+/* Pages */
+.page {
+  width: 100vw;
+  height: 100vh;
+  display: none; /* Hide all pages initially */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Titles */
+h1 { font-size: 2.8rem; margin-bottom: 20px; font-weight: 700; }
+p { max-width: 700px; margin-bottom: 20px; font-size: 1.1rem; }
+
+/* Owl image */
+.owl-logo {
+  width: 250px;
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.5), 0 0 100px rgba(255,255,255,0.3);
+  margin-bottom: 30px;
+  animation: floatGlow 4s ease-in-out infinite;
+}
+@keyframes floatGlow {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.08); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Icon Cards */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1000px;
+}
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 30px;
+  width: 220px;
+  transition: transform 0.3s;
+}
+.card:hover { transform: scale(1.05); }
+.card i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #ffe600;
+}
+.card h3 { margin-bottom: 10px; }
+
+/* Flip Card Q&A */
+.flip-card {
+  background: transparent;
+  width: 280px;
+  height: 140px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.active .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  font-size: 0.95rem;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.flip-card-front { background: rgba(255,255,255,0.25); font-weight: 600; }
+.flip-card-back { background: rgba(255,255,255,0.15); transform: rotateY(180deg); }
+
+/* Page navigation buttons like mobile app */
+.page-nav {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 90%;
+  max-width: 300px;
+}
+.page-nav button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.page-nav button:hover { background: rgba(255,255,255,0.6); color: #000; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  .grid { flex-direction: column; align-items: center; }
+  nav { flex-direction: row; gap: 10px; top: 10px; transform: translateX(-50%); }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <button onclick="showPage(0)">Home</button>
+  <button onclick="showPage(1)">Skills</button>
+  <button onclick="showPage(2)">Q&A</button>
+</nav>
+
+<!-- Pages -->
+<section class="page" id="page1">
+  <img class="owl-logo" src="https://img.freepik.com/premium-photo/multicolored-owl-ai-generated_827765-50.jpg" alt="Owl AI">
+  <h1>Owl AI – Front-End Developer Role</h1>
+  <p>Owl AI is a platform to explore the Front-End Developer role. Just like an owl sees clearly at night, a developer brings designs to life with precision and creativity.</p>
+  <div class="page-nav">
+    <button onclick="nextPage()">Next →</button>
+  </div>
+</section>
+
+<section class="page" id="page2">
+  <h1>Skills & Tools</h1>
+  <p>Key skills of a Front-End Developer represented as icons:</p>
+  <div class="grid">
+    <div class="card"><i class="fa-brands fa-html5"></i><h3>HTML5</h3><p>Structure content for websites.</p></div>
+    <div class="card"><i class="fa-brands fa-css3-alt"></i><h3>CSS3</h3><p>Style websites with colors and layouts.</p></div>
+    <div class="card"><i class="fa-brands fa-js"></i><h3>JavaScript</h3><p>Add interactivity to pages.</p></div>
+    <div class="card"><i class="fa-brands fa-react"></i><h3>React</h3><p>Build modern UI components.</p></div>
+    <div class="card"><i class="fa-solid fa-tools"></i><h3>Tools</h3><p>Git, VS Code, and testing libraries.</p></div>
+  </div>
+  <div class="page-nav">
+    <button onclick="prevPage()">← Previous</button>
+    <button onclick="nextPage()">Next →</button>
+  </div>
+</section>
+
+<section class="page" id="page3">
+  <h1>Q & A</h1>
+  <p>Hover or click on a card to see the answer:</p>
+  <div class="grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">What is a Frontend Developer?</div>
+        <div class="flip-card-back">A Frontend Developer builds the user interface of websites and apps using HTML, CSS, and JavaScript.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Which tools are most used?</div>
+        <div class="flip-card-back">Common tools include Git, VS Code, Chrome DevTools, npm, and testing libraries like Jest or Cypress.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Difference between frontend & backend?</div>
+        <div class="flip-card-back">Frontend deals with user-facing parts; backend handles server, database, and business logic.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Why is responsive design important?</div>
+        <div class="flip-card-back">It ensures websites work well on all devices, adapting layout and design for mobile, tablet, and desktop.</div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">Challenges faced by frontend developers?</div>
+        <div class="flip-card-back">Keeping up with new frameworks, cross-browser compatibility, optimizing performance, and maintaining responsive designs.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button onclick="prevPage()">← Previous</button>
+  </div>
+</section>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index) {
+  pages.forEach((page,i)=> page.style.display = i === index ? 'flex' : 'none');
+  currentPage = index;
+}
+
+// Initial page
+showPage(0);
+
+// Next/Previous buttons
+function nextPage() {
+  if(currentPage < pages.length-1) showPage(currentPage+1);
+}
+function prevPage() {
+  if(currentPage > 0) showPage(currentPage-1);
+}
+
+// Flip cards on click for mobile
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', ()=> card.classList.toggle('active'));
+});
+</script>
+
+</body>
+</html>
