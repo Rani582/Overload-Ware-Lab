@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owl AI - Careers & Features</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #bf8ef4, #7fa6ea, #2169ba, #eb74ae);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+    scroll-behavior: smooth;
+  }
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(0,0,0,0.4);
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+  }
+  header h1 { font-size: 3rem; margin: 0; text-shadow: 0 0 15px #fff; }
+  header p { font-size: 1.2rem; margin-top: 10px; }
+
+  /* About Flashcard */
+  .about-flash {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: rgba(139, 180, 237, 0.1);
+    border-radius: 25px;
+    margin: 40px;
+    padding: 40px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 12px 40px rgba(155, 207, 227, 0.3);
+  }
+  .about-flash h2 { font-size: 3rem; margin-bottom: 20px; }
+  .about-flash p { font-size: 1.3rem; max-width: 900px; line-height: 1.8; }
+  .cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  .cta-btn:hover { background: linear-gradient(135deg, #a18cd1, #fbc2eb); transform: scale(1.05); }
+
+  /* Job Cards */
+  .jobs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .job-card {
+    flex: 1 1 200px;
+    max-width: 220px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s ease;
+    border: 3px solid transparent;
+    animation: borderGlow 4s linear infinite;
+  }
+  .job-card:hover { transform: translateY(-10px) scale(1.05); }
+
+  .job-card img { width: 60px; margin-bottom: 15px; }
+
+  /* Shiny Border Animation */
+  @keyframes borderGlow {
+    0% { border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff; }
+    25% { border-color: #00ffff; box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff; }
+    50% { border-color: #93dc93; box-shadow: 0 0 15px #a7dfa7, 0 0 30px #93df93; }
+    75% { border-color: #d6d6a3; box-shadow: 0 0 15px #cecea4, 0 0 30px #f3f393; }
+    100% { border-color: #e6b5e6; box-shadow: 0 0 15px #f9bbf9, 0 0 30px #d39fd3; }
+  }
+
+  /* Features Orbit Section */
+  .features-section {
+    position: relative;
+    height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 50px 0;
+  }
+  .center-box {
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(12px);
+  }
+  .orbit {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    animation: rotateOrbit 20s linear infinite;
+  }
+  @keyframes rotateOrbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .orbit .feature {
+    position: absolute;
+    width: 130px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(173,216,230,0.5), rgba(255,218,185,0.5));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    transform-origin: center center;
+  }
+  /* Feature positions */
+  .orbit .feature:nth-child(1) { top: 0; left: 50%; transform: translate(-50%, -50%) rotate(0deg); }
+  .orbit .feature:nth-child(2) { top: 50%; right: 0; transform: translate(50%, -50%) rotate(0deg); }
+  .orbit .feature:nth-child(3) { bottom: 0; left: 50%; transform: translate(-50%, 50%) rotate(0deg); }
+  .orbit .feature:nth-child(4) { top: 50%; left: 0; transform: translate(-50%, -50%) rotate(0deg); }
+  .orbit .feature:nth-child(5) { top: 15%; left: 15%; transform: translate(-50%, -50%) rotate(0deg); }
+  .orbit .feature:nth-child(6) { bottom: 15%; right: 15%; transform: translate(50%, 50%) rotate(0deg); }
+
+  /* Glowing gradient animation for features */
+  .orbit .feature.glow {
+    background: linear-gradient(45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb,#6a11cb,#2575fc,#ff6a00,#ee0979);
+    background-size: 400% 400%;
+    animation: orbitGlow 6s ease-in-out infinite;
+  }
+  @keyframes orbitGlow {
+    0% { background-position:0% 50%; box-shadow:0 0 10px #fff; }
+    50% { background-position:100% 50%; box-shadow:0 0 25px #fff; }
+    100% { background-position:0% 50%; box-shadow:0 0 10px #fff; }
+  }
+
+  /* Contact Form */
+  form { max-width: 500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+  form input, form textarea { padding:12px; border:none; border-radius:8px; outline:none; font-size:1rem; background: rgba(255,255,255,0.2); color:#fff; }
+  form button { padding:12px; border:none; border-radius:8px; background:linear-gradient(90deg,#8cefc4,#f18dbd); color:white; font-weight:bold; cursor:pointer; transition:transform 0.3s, box-shadow 0.3s; }
+  form button:hover { transform:scale(1.05); box-shadow:0 0 15px #ceed84; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🦉 Owl AI Careers</h1>
+  <p>Empowering the future of jobs through Artificial Intelligence</p>
+</header>
+
+<section class="about-flash">
+  <h2>🌟 Owl AI: A Startup for the Future</h2>
+  <p>
+    Owl AI began as a vision to make Artificial Intelligence accessible and impactful for everyone.
+    It guides businesses, students, and professionals into the future of technology.
+  </p>
+  <a href="#jobs" class="cta-btn">🚀 Explore Careers</a>
+</section>
+
+<section class="features-section">
+  <div class="center-box">Owl AI</div>
+  <div class="orbit">
+    <div class="feature glow">Smart AI</div>
+    <div class="feature glow">Resume Builder</div>
+    <div class="feature glow">Skill Match</div>
+    <div class="feature glow">Career Insights</div>
+    <div class="feature glow">Interview Prep</div>
+    <div class="feature glow">Job Analytics</div>
+  </div>
+</section>
+
+<section class="glass-section" id="jobs">
+  <h2>Hot Careers & Opportunities</h2>
+  <div class="jobs">
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Engineer">AI Engineer</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Data Scientist">Data Scientist</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/919/919854.png" alt="Full Stack Developer">Full Stack Developer</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063759.png" alt="Cybersecurity Analyst">Cybersecurity Analyst</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/906/906343.png" alt="Product Manager">Product Manager</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135713.png" alt="ML Engineer">ML Engineer</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135712.png" alt="Business Analyst">Business Analyst</div>
+    <div class="job-card"><img src="https://cdn-icons-png.flaticon.com/512/919/919826.png" alt="UX Designer">UX Designer</div>
+  </div>
+</section>
+
+<section class="glass-section">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+</body>
+</html>
